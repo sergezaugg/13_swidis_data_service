@@ -22,42 +22,25 @@ from src.utils_dataprep import (
 )
 
 
+# Output directory
+output_dir = Path("data")
+output_dir.mkdir(parents=True, exist_ok=True)
 
-
-# # how much days back to show on landing page
-# recent_days_monthly = 365 * 2
-# recent_days_weekly = 30 * 6
-
-# # params for trend computation monthly
-# wsiz_med_m = 12
-# wsiz_mea_m = 7
-# n_extrap_m = 5
-
-# # params for trend computation weekly
-# wsiz_med_w = 7
-# wsiz_mea_w = 5
-# n_extrap_w = 3
-
+timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
 par = {
     # Landing page: recent data window
     "recent_days_monthly": 365 * 2,
     "recent_days_weekly": 30 * 6,
-
     # Trend computation: monthly
     "wsiz_med_m": 12,
     "wsiz_mea_m": 7,
     "n_extrap_m": 5,
-
     # Trend computation: weekly
     "wsiz_med_w": 7,
     "wsiz_mea_w": 5,
     "n_extrap_w": 3,
 }
-
-
-
-
 
 
 df_dis_abbr = pd.read_csv("resources/disease_abbrev.txt", sep=",")
@@ -99,16 +82,16 @@ df_years_all_concat = stack_dict_of_dfs(
 dfa = get_ma_based_trend(
     df=df_months_all_concat,
     outcome="value",
-    wsiz_med=wsiz_med_m,
-    wsiz_mea=wsiz_mea_m,
-    n_extrap=n_extrap_m,
+    wsiz_med=par["wsiz_med_m"],
+    wsiz_mea=par["wsiz_mea_m"],
+    n_extrap=par["n_extrap_m"],
 )
 dfb = get_ma_based_trend(
     df=df_months_all_concat,
     outcome="incValue",
-    wsiz_med=wsiz_med_m,
-    wsiz_mea=wsiz_mea_m,
-    n_extrap=n_extrap_m,
+    wsiz_med=par["wsiz_med_m"],
+    wsiz_mea=par["wsiz_mea_m"],
+    n_extrap=par["n_extrap_m"],
 )
 # merge smoother values into main df
 df_m_ma_wide = dfa.merge(dfb, how="inner", on=["disease", "date"])
@@ -120,17 +103,19 @@ df_months_all_concat = df_months_all_concat.merge(
 dfa = get_ma_based_trend(
     df=df_weeks_all_concat,
     outcome="value",
-    wsiz_med=wsiz_med_w,
-    wsiz_mea=wsiz_mea_w,
-    n_extrap=n_extrap_w,
+    wsiz_med=par["wsiz_med_w"],
+    wsiz_mea=par["wsiz_mea_w"],
+    n_extrap=par["n_extrap_w"],
 )
 dfb = get_ma_based_trend(
     df=df_weeks_all_concat,
     outcome="incValue",
-    wsiz_med=wsiz_med_w,
-    wsiz_mea=wsiz_mea_w,
-    n_extrap=n_extrap_w,
+    wsiz_med=par["wsiz_med_w"],
+    wsiz_mea=par["wsiz_mea_w"],
+    n_extrap=par["n_extrap_w"],
 )
+
+
 # merge smoother values into main df
 df_w_ma_wide = dfa.merge(dfb, how="inner", on=["disease", "date"])
 df_weeks_all_concat = df_weeks_all_concat.merge(
@@ -139,21 +124,17 @@ df_weeks_all_concat = df_weeks_all_concat.merge(
 
 # filter past few years relative to today
 df_months_recent = df_months_all_concat.loc[
-    df_months_all_concat["days_elapsed"] <= recent_days_monthly
+    df_months_all_concat["days_elapsed"] <= par["recent_days_monthly"]
 ]
+
 df_weeks_recent = df_weeks_all_concat.loc[
-    df_weeks_all_concat["days_elapsed"] <= recent_days_weekly
+    df_weeks_all_concat["days_elapsed"] <= par["recent_days_weekly"]
 ]
 
 
 
 
 
-# Output directory
-output_dir = Path("data")
-output_dir.mkdir(parents=True, exist_ok=True)
-
-timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
 meta = {
     "downl": {
@@ -166,14 +147,14 @@ meta = {
     "params": par,
 }
 
-with open(output_dir / f"metadata_{timestamp}.json", "w", encoding="utf-8") as f:
+with open(output_dir / f"{timestamp}_metadata.json", "w", encoding="utf-8") as f:
     json.dump(meta, f, indent=4, ensure_ascii=False)
 
-df_weeks_all_concat.to_parquet(output_dir / f"df_weeks_all_{timestamp}.parquet",index=False)
-df_months_all_concat.to_parquet(output_dir / f"df_months_all_{timestamp}.parquet",index=False)
-df_years_all_concat.to_parquet(output_dir / f"df_years_all_{timestamp}.parquet",index=False)
-df_months_recent.to_parquet(output_dir / f"df_months_recent_{timestamp}.parquet",index=False)
-df_weeks_recent.to_parquet(output_dir / f"df_months_recent_{timestamp}.parquet",index=False)
+df_weeks_all_concat.to_parquet(output_dir / f"{timestamp}_df_weeks_all.parquet",index=False)
+df_months_all_concat.to_parquet(output_dir / f"{timestamp}_df_months_all.parquet",index=False)
+df_years_all_concat.to_parquet(output_dir / f"{timestamp}_df_years_all.parquet",index=False)
+df_months_recent.to_parquet(output_dir / f"{timestamp}_df_months_recent.parquet",index=False)
+df_weeks_recent.to_parquet(output_dir / f"{timestamp}_df_months_recent.parquet",index=False)
 
 
 
