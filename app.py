@@ -5,6 +5,9 @@
 # --------------------
 
 import pandas as pd
+from pathlib import Path
+from datetime import datetime
+import json
 
 from src.utils_dataprep import (
     data_pre_select,
@@ -19,22 +22,40 @@ from src.utils_dataprep import (
 )
 
 
-pd.set_option("display.max_rows", 500)
 
 
-# how much days back to show on landing page
-recent_days_monthly = 365 * 2
-recent_days_weekly = 30 * 6
+# # how much days back to show on landing page
+# recent_days_monthly = 365 * 2
+# recent_days_weekly = 30 * 6
 
-# params for trend computation monthly
-wsiz_med_m = 12
-wsiz_mea_m = 7
-n_extrap_m = 5
+# # params for trend computation monthly
+# wsiz_med_m = 12
+# wsiz_mea_m = 7
+# n_extrap_m = 5
 
-# params for trend computation weekly
-wsiz_med_w = 7
-wsiz_mea_w = 5
-n_extrap_w = 3
+# # params for trend computation weekly
+# wsiz_med_w = 7
+# wsiz_mea_w = 5
+# n_extrap_w = 3
+
+
+par = {
+    # Landing page: recent data window
+    "recent_days_monthly": 365 * 2,
+    "recent_days_weekly": 30 * 6,
+
+    # Trend computation: monthly
+    "wsiz_med_m": 12,
+    "wsiz_mea_m": 7,
+    "n_extrap_m": 5,
+
+    # Trend computation: weekly
+    "wsiz_med_w": 7,
+    "wsiz_mea_w": 5,
+    "n_extrap_w": 3,
+}
+
+
 
 
 
@@ -47,20 +68,10 @@ ref_date = pd.Timestamp.today().normalize()
 
 
 # download and perp once
-di_data, data_version, n_files, ts_downl, dl_status = (
-    download_all_data()
-)
-
-
+di_data, data_version, n_files, ts_downl, dl_status = (download_all_data())
 di_prep = data_pre_select(di_data)
-
-
 # extract pre-digested dfs
 di_prep_chfl = data_select_chfl(di_prep)
-
-
-
-
 
 # objects for the pages
 di_weeks = data_select_weeks(di_prep_chfl)
@@ -80,10 +91,6 @@ di_years_all = data_select_only_all_groups(di_years)
 df_years_all_concat = stack_dict_of_dfs(
     di=di_years_all, ref_date=ref_date, df_abbr=df_dis_abbr
 )
-
-
-
-
 
 # ------------------------------
 # advanced data preparation
@@ -140,24 +147,39 @@ df_weeks_recent = df_weeks_all_concat.loc[
 
 
 
-# outputs 
-
-data_version
-n_files
-ts_downl
-dl_status
-
-df_weeks_all_concat.shape
-df_months_all_concat.shape
-df_years_all_concat.shape
-
-df_months_recent.shape
-df_weeks_recent.shape
 
 
-df_weeks_all_concat['dis_abbrev'].value_counts()
-df_months_all_concat['dis_abbrev'].value_counts()
-df_years_all_concat['dis_abbrev'].value_counts()
+# Output directory
+output_dir = Path("data")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+meta = {
+    "downl": {
+        "snapshot_timestamp": timestamp,
+        "data_version": data_version,
+        "n_files": n_files,
+        "ts_downl": ts_downl,
+        "dl_status": dl_status,
+    },
+    "params": par,
+}
+
+with open(output_dir / f"metadata_{timestamp}.json", "w", encoding="utf-8") as f:
+    json.dump(meta, f, indent=4, ensure_ascii=False)
+
+df_weeks_all_concat.to_parquet(output_dir / f"df_weeks_all_{timestamp}.parquet",index=False)
+df_months_all_concat.to_parquet(output_dir / f"df_months_all_{timestamp}.parquet",index=False)
+df_years_all_concat.to_parquet(output_dir / f"df_years_all_{timestamp}.parquet",index=False)
+df_months_recent.to_parquet(output_dir / f"df_months_recent_{timestamp}.parquet",index=False)
+df_weeks_recent.to_parquet(output_dir / f"df_months_recent_{timestamp}.parquet",index=False)
 
 
+
+
+
+# df_weeks_b = pd.read_parquet("data/df_weeks_all.parquet")
+# df_months_b = pd.read_parquet("data/df_months_all.parquet")
+# df_years_b = pd.read_parquet("data/df_years_all.parquet")
 

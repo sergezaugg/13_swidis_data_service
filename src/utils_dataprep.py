@@ -11,13 +11,13 @@ import numpy as np
 import pandas as pd
 import requests
 
-
 from config import API_BASE_URL
 
 # ------------------------------
 # basic data preparation
 
-
+def i_do_nothin():
+    print("bla")
 
 def download_all_data():
     """Download all mandatory reported (oblig) disease datasets from the BAG API.
