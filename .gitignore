@@ -1,0 +1,7 @@
+__pycache__
+.streamlit/secrets.toml
+temp
+*.html
+.ruff_cache/
+.pytest_cache/
+__pycache__/
