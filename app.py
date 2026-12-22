@@ -21,12 +21,19 @@ from src.utils_dataprep import (
     stack_dict_of_dfs,
 )
 
+#--------------------------------------
+# prepare session 
+#--------------------------------------
 
 # Output directory
 output_dir = Path("data")
 output_dir.mkdir(parents=True, exist_ok=True)
 
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+df_dis_abbr = pd.read_csv("resources/disease_abbrev.txt", sep=",")
+
+ref_date = pd.Timestamp.today().normalize()
 
 par = {
     # Landing page: recent data window
@@ -43,12 +50,12 @@ par = {
 }
 
 
-df_dis_abbr = pd.read_csv("resources/disease_abbrev.txt", sep=",")
 
-# ------------------------------
-# basic data preparation
-ref_date = pd.Timestamp.today().normalize()
 
+
+#--------------------------------------
+# prepare data  
+#--------------------------------------
 
 # download and perp once
 di_data, data_version, n_files, ts_downl, dl_status = (download_all_data())
@@ -74,9 +81,6 @@ di_years_all = data_select_only_all_groups(di_years)
 df_years_all_concat = stack_dict_of_dfs(
     di=di_years_all, ref_date=ref_date, df_abbr=df_dis_abbr
 )
-
-# ------------------------------
-# advanced data preparation
 
 # get monthly trend via Robust median–mean smoother
 dfa = get_ma_based_trend(
@@ -115,7 +119,6 @@ dfb = get_ma_based_trend(
     n_extrap=par["n_extrap_w"],
 )
 
-
 # merge smoother values into main df
 df_w_ma_wide = dfa.merge(dfb, how="inner", on=["disease", "date"])
 df_weeks_all_concat = df_weeks_all_concat.merge(
@@ -134,7 +137,9 @@ df_weeks_recent = df_weeks_all_concat.loc[
 
 
 
-
+#--------------------------------------
+# write prepared data 
+#--------------------------------------
 
 meta = {
     "downl": {
@@ -158,9 +163,4 @@ df_weeks_recent.to_parquet(output_dir / f"{timestamp}_df_months_recent.parquet",
 
 
 
-
-
-# df_weeks_b = pd.read_parquet("data/df_weeks_all.parquet")
-# df_months_b = pd.read_parquet("data/df_months_all.parquet")
-# df_years_b = pd.read_parquet("data/df_years_all.parquet")
 
