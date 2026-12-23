@@ -1,0 +1,50 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Tests
+tests/
+.pytest_cache/
+.coverage
+
+# Local data (important!)
+data/
+*.pkl
+*.parquet
+*.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.ipynb_checkpoints
+.env
+.env.*
+data/
+*.parquet
+*.pkl
+*.csv
+
+

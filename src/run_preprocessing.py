@@ -38,13 +38,12 @@ from src.utils_dataprep import (
 # env var bag api
 DURL = os.getenv("DURL","https://api.idd.bag.admin.ch/api/v1")
 # env var where to write prep data
-DATA_PATH = Path(os.getenv("DATA_PATH", "data")) # "/data"
+DATA_PATH = Path(os.getenv("DATA_PATH", "/data")) 
 # env var for re-download interval
-INTERVAL = max(int(os.getenv("INTERVAL", 12 * 60 * 60)), 60*30) # with default and safeguard
+INTERVAL = max(int(os.getenv("INTERVAL", 12 * 60 * 60)), 60*60) # with default and safeguard
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s",)
 logger = logging.getLogger(__name__)
-
 
 def run_job():
     logger.info("Starting Data preprocessing")
@@ -186,7 +185,6 @@ def run_job():
 
     logger.info("Preprocessing completed successfully")
 
-
 if __name__ == "__main__":
 
     while True:
@@ -198,4 +196,3 @@ if __name__ == "__main__":
         # logger.info(f"Using parameter set {PAR}")
         logger.info(f"Data URL: {DURL}")
         time.sleep(INTERVAL)
-        
