@@ -1,16 +1,6 @@
 # --------------------
 # Author : Serge Zaugg
 # Description : Main streamlit entry point
-
-# set DURL=afbadfbasdfbdfb
-# set DURL=https://api.idd.bag.admin.ch/api/v1
-# echo %DURL%
-
-# set DATA_PATH=data23
-# echo %DATA_PATH%
-
-# python -m src.run_preprocessing
-
 # --------------------
 
 import os
