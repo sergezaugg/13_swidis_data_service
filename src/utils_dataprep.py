@@ -14,8 +14,10 @@ import requests
 # ------------------------------
 # basic data preparation
 
+
 def i_do_nothin():
     print("i just check if vulture is working")
+
 
 def download_all_data(API_BASE_URL):
     """Download all mandatory reported (oblig) disease datasets from the BAG API.
@@ -234,7 +236,6 @@ def stack_dict_of_dfs(di, ref_date, df_abbr):
         ]
     )
     return df
-
 
 
 # ------------------------------

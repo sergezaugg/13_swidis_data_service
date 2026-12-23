@@ -3,13 +3,14 @@
 # Description : Main streamlit entry point
 # --------------------
 
-import os
-import pandas as pd
-from pathlib import Path
-from datetime import datetime
 import json
-import time
 import logging
+import os
+import time
+from datetime import datetime
+from pathlib import Path
+
+import pandas as pd
 
 from src.utils_dataprep import (
     data_pre_select,
@@ -23,17 +24,23 @@ from src.utils_dataprep import (
     stack_dict_of_dfs,
 )
 
-#--------------------------------------
-# prepare session 
+# --------------------------------------
+# prepare session
 # env var bag api
-DURL = os.getenv("DURL","https://api.idd.bag.admin.ch/api/v1")
+DURL = os.getenv("DURL", "https://api.idd.bag.admin.ch/api/v1")
 # env var where to write prep data
-DATA_PATH = Path(os.getenv("DATA_PATH", "/data")) 
+DATA_PATH = Path(os.getenv("DATA_PATH", "/data"))
 # env var for re-download interval
-INTERVAL = max(int(os.getenv("INTERVAL", 12 * 60 * 60)), 60*60) # with default and safeguard
+INTERVAL = max(
+    int(os.getenv("INTERVAL", 12 * 60 * 60)), 60 * 60
+)  # with default and safeguard
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s",)
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+)
 logger = logging.getLogger(__name__)
+
 
 def run_job():
     logger.info("Starting Data preprocessing")
@@ -44,7 +51,7 @@ def run_job():
     output_dir = DATA_PATH / timestamp
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # load static ressources 
+    # load static ressources
     df_dis_abbr = pd.read_csv("resources/disease_abbrev.txt", sep=",")
 
     par = {
@@ -61,16 +68,14 @@ def run_job():
         "n_extrap_w": 3,
     }
 
-
-
-
-
-    #--------------------------------------
-    # prepare data  
-    #--------------------------------------
+    # --------------------------------------
+    # prepare data
+    # --------------------------------------
 
     # download and perp once
-    di_data, data_version, n_files, ts_downl, dl_status = (download_all_data(API_BASE_URL =  DURL))
+    di_data, data_version, n_files, ts_downl, dl_status = download_all_data(
+        API_BASE_URL=DURL
+    )
     di_prep = data_pre_select(di_data)
     # extract pre-digested dfs
     di_prep_chfl = data_select_chfl(di_prep)
@@ -146,12 +151,9 @@ def run_job():
         df_weeks_all_concat["days_elapsed"] <= par["recent_days_weekly"]
     ]
 
-
-
-
-    #--------------------------------------
-    # write prepared data 
-    #--------------------------------------
+    # --------------------------------------
+    # write prepared data
+    # --------------------------------------
 
     meta = {
         "downl": {
@@ -167,16 +169,16 @@ def run_job():
     with open(output_dir / "metadata.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=4, ensure_ascii=False)
 
-    df_weeks_all_concat.to_parquet(output_dir / "df_weeks_all.parquet",index=False)
-    df_months_all_concat.to_parquet(output_dir / "df_months_all.parquet",index=False)
-    df_years_all_concat.to_parquet(output_dir / "df_years_all.parquet",index=False)
-    df_months_recent.to_parquet(output_dir / "df_months_recent.parquet",index=False)
-    df_weeks_recent.to_parquet(output_dir / "df_months_weeks.parquet",index=False)
+    df_weeks_all_concat.to_parquet(output_dir / "df_weeks_all.parquet", index=False)
+    df_months_all_concat.to_parquet(output_dir / "df_months_all.parquet", index=False)
+    df_years_all_concat.to_parquet(output_dir / "df_years_all.parquet", index=False)
+    df_months_recent.to_parquet(output_dir / "df_months_recent.parquet", index=False)
+    df_weeks_recent.to_parquet(output_dir / "df_months_weeks.parquet", index=False)
 
     logger.info("Preprocessing completed successfully")
 
-if __name__ == "__main__":
 
+if __name__ == "__main__":
     while True:
         try:
             run_job()

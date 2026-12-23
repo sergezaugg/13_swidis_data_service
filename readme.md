@@ -14,7 +14,7 @@ docker volume create swidis_data
 docker run --rm -v swidis_data:/temp_path alpine chown -R 1000:1000 /temp_path
 
 # Specify update interval in seconds with -e INTERVAL
-docker run -d --name c1 -e INTERVAL=7200 -v swidis_data:/data swidis-data-service:v0.0.0  
+docker run -d --name c1 -e INTERVAL=7200 -v swidis_data:/data swidis-data-service:v0.0.0     
 docker logs -f c1 
 ```
 
