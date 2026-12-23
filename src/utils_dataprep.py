@@ -11,15 +11,13 @@ import numpy as np
 import pandas as pd
 import requests
 
-from config import API_BASE_URL
-
 # ------------------------------
 # basic data preparation
 
 def i_do_nothin():
-    print("bla")
+    print("i just check if vulture is working")
 
-def download_all_data():
+def download_all_data(API_BASE_URL):
     """Download all mandatory reported (oblig) disease datasets from the BAG API.
     If the download fails, falls back to a locally stored historical dataset.
     Returns:
