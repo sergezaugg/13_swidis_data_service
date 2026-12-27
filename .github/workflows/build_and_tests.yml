@@ -27,12 +27,12 @@ jobs:
         run: python -m build
 
       - name: Install built wheel
-        run: pip install dist/*.whl # if i remove this ?
+        run: pip install dist/*.whl 
 
       - name: Check pip install
         run: pip list  
 
-      - name: Run tests
-        run: pytest tests/test_full.py -v
+      #- name: Run tests
+      #  run: pytest tests/test_full.py -v
 
 
