@@ -10,6 +10,7 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 import requests
+import yaml
 
 # ------------------------------
 # basic data preparation
@@ -287,3 +288,136 @@ def get_ma_based_trend(df, outcome, wsiz_med, wsiz_mea, n_extrap):
     df[var_name_res] = df[outcome] - df[var_name_ma]
     df = df.drop(columns=[outcome])
     return df
+
+
+
+
+
+def run_job(DATA_PATH, DURL):
+    
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    ref_date = pd.Timestamp.today().normalize()
+
+    # Output directory
+    output_dir = DATA_PATH / timestamp
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    # load static ressources
+    df_dis_abbr = pd.read_csv("resources/disease_abbrev.txt", sep=",")
+
+    with open("src/par_default.yaml", "r", encoding="utf-8") as f:
+        par = yaml.safe_load(f)
+
+    # --------------------------------------
+    # prepare data
+    # --------------------------------------
+
+    # download and perp once
+    di_data, data_version, n_files, ts_downl, dl_status = download_all_data(
+        API_BASE_URL=DURL
+    )
+    di_prep = data_pre_select(di_data)
+    # extract pre-digested dfs
+    di_prep_chfl = data_select_chfl(di_prep)
+
+    # objects for the pages
+    di_weeks = data_select_weeks(di_prep_chfl)
+    di_weeks_all = data_select_only_all_groups(di_weeks)
+    df_weeks_all_concat = stack_dict_of_dfs(
+        di=di_weeks_all, ref_date=ref_date, df_abbr=df_dis_abbr
+    )
+
+    di_months = data_select_months(di_prep_chfl)
+    di_months_all = data_select_only_all_groups(di_months)
+    df_months_all_concat = stack_dict_of_dfs(
+        di=di_months_all, ref_date=ref_date, df_abbr=df_dis_abbr
+    )
+
+    di_years = data_select_years(di_prep_chfl)
+    di_years_all = data_select_only_all_groups(di_years)
+    df_years_all_concat = stack_dict_of_dfs(
+        di=di_years_all, ref_date=ref_date, df_abbr=df_dis_abbr
+    )
+
+    # get monthly trend via Robust median–mean smoother
+    dfa = get_ma_based_trend(
+        df=df_months_all_concat,
+        outcome="value",
+        wsiz_med=par["wsiz_med_m"],
+        wsiz_mea=par["wsiz_mea_m"],
+        n_extrap=par["n_extrap_m"],
+    )
+    dfb = get_ma_based_trend(
+        df=df_months_all_concat,
+        outcome="incValue",
+        wsiz_med=par["wsiz_med_m"],
+        wsiz_mea=par["wsiz_mea_m"],
+        n_extrap=par["n_extrap_m"],
+    )
+    # merge smoother values into main df
+    df_m_ma_wide = dfa.merge(dfb, how="inner", on=["disease", "date"])
+    df_months_all_concat = df_months_all_concat.merge(
+        df_m_ma_wide, how="inner", on=["disease", "date"]
+    )
+
+    # get weekly trend via Robust median–mean smoother
+    dfa = get_ma_based_trend(
+        df=df_weeks_all_concat,
+        outcome="value",
+        wsiz_med=par["wsiz_med_w"],
+        wsiz_mea=par["wsiz_mea_w"],
+        n_extrap=par["n_extrap_w"],
+    )
+    dfb = get_ma_based_trend(
+        df=df_weeks_all_concat,
+        outcome="incValue",
+        wsiz_med=par["wsiz_med_w"],
+        wsiz_mea=par["wsiz_mea_w"],
+        n_extrap=par["n_extrap_w"],
+    )
+
+    # merge smoother values into main df
+    df_w_ma_wide = dfa.merge(dfb, how="inner", on=["disease", "date"])
+    df_weeks_all_concat = df_weeks_all_concat.merge(
+        df_w_ma_wide, how="inner", on=["disease", "date"]
+    )
+
+    # filter past few years relative to today
+    df_months_recent = df_months_all_concat.loc[
+        df_months_all_concat["days_elapsed"] <= par["recent_days_monthly"]
+    ]
+
+    df_weeks_recent = df_weeks_all_concat.loc[
+        df_weeks_all_concat["days_elapsed"] <= par["recent_days_weekly"]
+    ]
+
+    # --------------------------------------
+    # write prepared data
+    # --------------------------------------
+
+    outp = {
+        "data": {
+            "df_weeks_all_concat": df_weeks_all_concat,
+            "df_months_all_concat": df_months_all_concat,
+            "df_years_all_concat": df_years_all_concat,
+            "df_months_recent": df_months_recent,
+            "df_weeks_recent": df_weeks_recent,
+        },
+        "downl": {
+            "snapshot_timestamp": timestamp,
+            "data_version": data_version,
+            "n_files": n_files,
+            "ts_downl": ts_downl,
+            "dl_status": dl_status,
+        },
+        "params": par,
+    }
+
+    return(outp)
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+# Landing page
+recent_days_monthly: 730
+recent_days_weekly: 180
+
+# Trend computation: monthly
+wsiz_med_m: 12
+wsiz_mea_m: 7
+n_extrap_m: 5
+
+# Trend computation: weekly
+wsiz_med_w: 7
+wsiz_mea_w: 5
+n_extrap_w: 3

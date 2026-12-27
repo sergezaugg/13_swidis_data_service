@@ -6,3 +6,7 @@ temp
 .pytest_cache/
 __pycache__/
 data/
+*.egg-info/
+*.egg
+build/
+dist/
