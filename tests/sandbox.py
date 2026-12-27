@@ -9,9 +9,6 @@ import json
 
 from swidis_dataprep import prepare_swidis_data
 
-
-
-
 #----------------------
 # direct usage 
 PAR_PATH = Path(os.getenv("PAR_PATH", "tests/par_default.yaml"))

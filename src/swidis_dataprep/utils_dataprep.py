@@ -292,8 +292,8 @@ def get_ma_based_trend(df, outcome, wsiz_med, wsiz_mea, n_extrap):
     return df
 
 
-
-
+# ------------------------------
+# final "do-it-all" wrapper 
 
 def prepare_swidis_data(path_params, url_data_api):
     
