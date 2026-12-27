@@ -7,6 +7,8 @@ import io
 import pickle
 from datetime import datetime
 
+from importlib.resources import files
+
 import numpy as np
 import pandas as pd
 import requests
@@ -293,20 +295,24 @@ def get_ma_based_trend(df, outcome, wsiz_med, wsiz_mea, n_extrap):
 
 
 
-def run_job(DATA_PATH, DURL):
+def prepare_swidis_data(PAR_PATH, DURL):
     
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     ref_date = pd.Timestamp.today().normalize()
 
-    # Output directory
-    output_dir = DATA_PATH / timestamp
-    output_dir.mkdir(parents=True, exist_ok=True)
+  
 
     # load static ressources
-    df_dis_abbr = pd.read_csv("resources/disease_abbrev.txt", sep=",")
+    resources = files("swidis_dataprep.resources")
+    # Disease abbreviations
+    with resources.joinpath("disease_abbrev.txt").open(
+        "r", encoding="utf-8"
+    ) as f:
+        df_dis_abbr = pd.read_csv(f, sep=",")
 
-    with open("src/par_default.yaml", "r", encoding="utf-8") as f:
+    with open(PAR_PATH, "r", encoding="utf-8") as f:
         par = yaml.safe_load(f)
+
 
     # --------------------------------------
     # prepare data
