@@ -12,24 +12,21 @@ from swidis_dataprep import prepare_swidis_data
 
 
 
-
-
+#----------------------
+# direct usage 
 PAR_PATH = Path(os.getenv("PAR_PATH", "tests/par_default.yaml"))
-
 DURL = os.getenv("DURL", "https://api.idd.bag.admin.ch/api/v1")
 
-
-prep_data_li = prepare_swidis_data(PAR_PATH, DURL)
+prep_data_li = prepare_swidis_data(path_params = PAR_PATH, url_data_api = DURL)
 
 prep_data_li.keys()
 prep_data_li['data'].keys()
 prep_data_li['downl']
 prep_data_li['params']
 
-
-
+#----------------------
+# simulate docker process writing to volume 
 DATA_PATH = Path(os.getenv("DATA_PATH", "/data"))
-
 
 # Output directory
 output_dir = DATA_PATH / "temp"

@@ -295,12 +295,10 @@ def get_ma_based_trend(df, outcome, wsiz_med, wsiz_mea, n_extrap):
 
 
 
-def prepare_swidis_data(PAR_PATH, DURL):
+def prepare_swidis_data(path_params, url_data_api):
     
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     ref_date = pd.Timestamp.today().normalize()
-
-  
 
     # load static ressources
     resources = files("swidis_dataprep.resources")
@@ -310,7 +308,7 @@ def prepare_swidis_data(PAR_PATH, DURL):
     ) as f:
         df_dis_abbr = pd.read_csv(f, sep=",")
 
-    with open(PAR_PATH, "r", encoding="utf-8") as f:
+    with open(path_params, "r", encoding="utf-8") as f:
         par = yaml.safe_load(f)
 
 
@@ -320,7 +318,7 @@ def prepare_swidis_data(PAR_PATH, DURL):
 
     # download and perp once
     di_data, data_version, n_files, ts_downl, dl_status = download_all_data(
-        API_BASE_URL=DURL
+        API_BASE_URL=url_data_api
     )
     di_prep = data_pre_select(di_data)
     # extract pre-digested dfs
