@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import json
 
+
 from swidis_dataprep import prepare_swidis_data
 
 #----------------------
@@ -17,9 +18,11 @@ DURL = os.getenv("DURL", "https://api.idd.bag.admin.ch/api/v1")
 prep_data_li = prepare_swidis_data(path_params = PAR_PATH, url_data_api = DURL)
 
 prep_data_li.keys()
-prep_data_li['data'].keys()
-prep_data_li['downl']
 prep_data_li['params']
+prep_data_li['downl']
+prep_data_li['data'].keys()
+
+
 
 #----------------------
 # simulate docker process writing to volume 
