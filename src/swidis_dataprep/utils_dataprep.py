@@ -400,13 +400,7 @@ def prepare_swidis_data(path_params, url_data_api):
     # --------------------------------------
 
     outp = {
-        "data": {
-            "df_weeks_all_concat": df_weeks_all_concat,
-            "df_months_all_concat": df_months_all_concat,
-            "df_years_all_concat": df_years_all_concat,
-            "df_months_recent": df_months_recent,
-            "df_weeks_recent": df_weeks_recent,
-        },
+        "params": par,
         "downl": {
             "snapshot_timestamp": timestamp,
             "data_version": data_version,
@@ -414,7 +408,13 @@ def prepare_swidis_data(path_params, url_data_api):
             "ts_downl": ts_downl,
             "dl_status": dl_status,
         },
-        "params": par,
+        "data": {
+            "df_weeks_all_concat": df_weeks_all_concat,
+            "df_months_all_concat": df_months_all_concat,
+            "df_years_all_concat": df_years_all_concat,
+            "df_months_recent": df_months_recent,
+            "df_weeks_recent": df_weeks_recent,
+        },
     }
 
     return(outp)
