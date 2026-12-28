@@ -64,11 +64,11 @@ def download_all_data(API_BASE_URL):
         data_source = "✓ Successfully downloaded"
 
     except:
-        print("Warning: fall back to historical_data!")
-        with open("historical_data/bag_data_20261025.pkl", "rb") as f:
-            di_reloded = pickle.load(f)
-        data_di, data_version, n_files, ts = di_reloded
-        data_source = "⚠️ Historical data fallback"
+        data_di = []
+        data_version = []
+        n_files = []
+        ts = []
+        data_source = "⚠️ Data download failed"
 
     return data_di, data_version, n_files, ts, data_source
 
