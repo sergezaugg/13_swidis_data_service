@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 import json
 
-
 from swidis_dataprep import prepare_swidis_data
 
 #----------------------
@@ -21,8 +20,6 @@ prep_data_li.keys()
 prep_data_li['params']
 prep_data_li['downl']
 prep_data_li['data'].keys()
-
-
 
 #----------------------
 # simulate docker process writing to volume 

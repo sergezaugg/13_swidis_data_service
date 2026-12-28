@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "swidis_dataprep"
-version = "0.5.1"
+version = "0.5.2"
 description = "Swiss infectious disease data preparation"
 requires-python = ">=3.12,<3.13"
 
@@ -12,7 +12,6 @@ dependencies = [
     "pandas>=3.1.2",
     "PyYAML>=6.0.5",
     "requests>=2.34.2",
-    "pyarrow>=26.0.0,<27",
 ]
 
 [tool.setuptools.packages.find]
