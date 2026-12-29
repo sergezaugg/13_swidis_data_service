@@ -39,7 +39,7 @@ def download_all_data(API_BASE_URL):
     try:
         full_query_string = f"{API_BASE_URL}/data/version"
         r = requests.get(full_query_string, allow_redirects=True)
-        data_version = r.json()
+        data_version = r.json()["name"]
 
         full_query_string = f"{API_BASE_URL}/export/latest/files"
         r = requests.get(full_query_string, allow_redirects=True)
