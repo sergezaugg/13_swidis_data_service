@@ -1,6 +1,9 @@
 # --------------------
 # Author : Serge Zaugg
 # Description : Data-analytic Functions (no plots and streamlit here)
+# 
+# git fetch origin
+# git merge origin/main -m "aaaa"
 # --------------------
 
 import io
@@ -401,6 +404,7 @@ def prepare_swidis_data(path_params, url_data_api):
         # --------------------------------------
 
         outp = {
+            "status": "success",
             "params": par,
             "downl": {
                 "snapshot_timestamp": timestamp,
@@ -422,7 +426,7 @@ def prepare_swidis_data(path_params, url_data_api):
 
     except Exception as e:
         return {
-            "message": "error",
+            "status": "error",
             "error": str(e)
         }
 
