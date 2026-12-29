@@ -32,7 +32,11 @@ jobs:
       - name: Check pip install
         run: pip list  
 
-      #- name: Run tests
-      #  run: pytest tests/test_full.py -v
+      - name: Verify package location
+        run: |
+          python -c "import swidis_dataprep; print(swidis_dataprep.__file__)"
+
+      - name: Run tests
+        run: pytest -v tests/test_prepare_swidis_data.py
 
 
