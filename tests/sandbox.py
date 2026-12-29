@@ -13,6 +13,9 @@ from swidis_dataprep import prepare_swidis_data
 # direct usage 
 PAR_PATH = Path(os.getenv("PAR_PATH", "tests/par_default.yaml"))
 DURL = os.getenv("DURL", "https://api.idd.bag.admin.ch/api/v1")
+PAR_PATH = Path(os.getenv("PAR_PATH", "tests/psdfbsdfbsdfbnsdfb.yaml"))
+DURL = os.getenv("DURL", "https://api.ssssssssssasfbswtrbnswtrn")
+
 
 prep_data_li = prepare_swidis_data(path_params = PAR_PATH, url_data_api = DURL)
 
