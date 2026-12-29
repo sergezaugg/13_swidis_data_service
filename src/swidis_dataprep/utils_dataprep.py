@@ -3,7 +3,7 @@
 # Description : Data-analytic Functions (no plots and streamlit here)
 # 
 # git fetch origin
-# git merge origin/main -m "aaaa"
+# git merge origin/main -m "merge main into dev"
 # --------------------
 
 import io
