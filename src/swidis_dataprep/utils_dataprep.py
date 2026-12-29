@@ -1,6 +1,9 @@
 # --------------------
 # Author : Serge Zaugg
 # Description : Data-analytic Functions (no plots and streamlit here)
+# 
+# git fetch origin
+# git merge origin/main -m "aaaa"
 # --------------------
 
 import io
