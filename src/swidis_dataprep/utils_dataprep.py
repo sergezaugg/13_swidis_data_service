@@ -401,6 +401,7 @@ def prepare_swidis_data(path_params, url_data_api):
         # --------------------------------------
 
         outp = {
+            "status": "success",
             "params": par,
             "downl": {
                 "snapshot_timestamp": timestamp,
@@ -422,7 +423,7 @@ def prepare_swidis_data(path_params, url_data_api):
 
     except Exception as e:
         return {
-            "message": "error",
+            "status": "error",
             "error": str(e)
         }
 
