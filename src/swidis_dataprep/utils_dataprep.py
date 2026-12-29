@@ -427,7 +427,14 @@ def prepare_swidis_data(path_params, url_data_api):
     except Exception as e:
         return {
             "status": "error",
-            "error": str(e)
+            "error": str(e),
+            "downl": {
+                "snapshot_timestamp": None,
+                "data_version": None,
+                "n_files": None,
+                "ts_downl": None,
+                "dl_status": None,
+            },
         }
 
 
