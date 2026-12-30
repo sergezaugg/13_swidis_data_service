@@ -294,7 +294,10 @@ def get_ma_based_trend(df, outcome, wsiz_med, wsiz_mea, n_extrap):
 # ------------------------------
 # final "do-it-all" wrapper 
 
-def prepare_swidis_data(path_params, url_data_api):
+def prepare_swidis_data(
+        path_params, 
+        url_data_api = "https://api.idd.bag.admin.ch/api/v1"
+        ):
 
     try:
     
@@ -409,6 +412,7 @@ def prepare_swidis_data(path_params, url_data_api):
                 "n_files": n_files,
                 "ts_downl": ts_downl,
                 "dl_status": dl_status,
+                "url_data_api": url_data_api,
             },
             "data": {
                 "df_weeks_all_concat": df_weeks_all_concat,
