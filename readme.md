@@ -29,7 +29,8 @@ pip install https://github.com/sergezaugg/13_swidis_data_service/releases/downlo
 ```
 
 ## Usage
-See the [minimal usage script](tests/readme_usage.py)
+- Define parameters in a [YAML file](tests/par_default.yaml)
+- See the [minimal usage script](tests/readme_usage.py)
 
 ## Dependencies
 - pandas
