@@ -31,7 +31,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(
 logger = logging.getLogger(__name__)
 
 def run_job():
-    logger.info("Starting FluNet preprocessing")
+    logger.info("Starting preprocessing")
 
     # download and pre-process 
     prep_data_li = prepare_swidis_data(path_params = PAR_PATH, url_data_api = DURL)
