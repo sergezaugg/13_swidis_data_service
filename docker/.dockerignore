@@ -1,0 +1,40 @@
+
+.git
+.github
+.gitignore
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+*.pyc
+*.egg-info
+dist
+build
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Tests
+tests/
+.pytest_cache/
+.coverage
+
+# Local data (important!)
+data/
+*.pkl
+*.parquet
+
+# OS
+.DS_Store
+Thumbs.db
