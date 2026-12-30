@@ -13,7 +13,7 @@
 ```bash
 pip install -e .
 pip install pytest
-python -m pytest tests/test_full.py -v
+python -m pytest tests/test_prepare_swidis_data.py -v
 ```
 
 ## Build wheel
