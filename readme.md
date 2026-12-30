@@ -1,4 +1,4 @@
-# Preprocessing Swiss Infection Disease Data from BAG (under construction)
+# Python package for preprocessing Swiss Infection Disease Data from BAG
 
 ## Features
 
@@ -22,13 +22,19 @@ pip install build
 python -m build
 ```
 
-## Install wheel
+## Install wheel from GitHub
+```bash
+# This is dummy link, take real link from GitHub 
+pip install https://github.com/sergezaugg/13_swidis_data_service/releases/download/vX.X.X/swidis_dataprep-X.X.X-py3-none-any.whl
+```
 
 ## Usage
+See the [minimal usage script](tests/readme_usage.py)
 
 ## Dependencies
-
-## Data source
+- pandas
+- PyYAML
+- requests
 
 ## License
 [MIT © 2026 Serge Zaugg](LICENSE)

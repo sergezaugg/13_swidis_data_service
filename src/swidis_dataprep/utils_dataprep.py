@@ -1,13 +1,11 @@
 # --------------------
 # Author : Serge Zaugg
 # Description : Data-analytic Functions (no plots and streamlit here)
-# 
 # git fetch origin
 # git merge origin/main -m "merge main into dev"
 # --------------------
 
 import io
-import pickle
 from datetime import datetime
 
 from importlib.resources import files
@@ -19,7 +17,6 @@ import yaml
 
 # ------------------------------
 # basic data preparation
-
 
 def i_do_nothin():
     print("i just check if vulture is working")
